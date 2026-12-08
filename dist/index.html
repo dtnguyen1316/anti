@@ -1425,7 +1425,7 @@ function stateLuongToFirebase(state, prevLuongRaw = {}) {
   };
 }
 
-export class FirebaseBridge {
+class FirebaseBridge {
   constructor(baseUrl = DEFAULT_FIREBASE_URL) {
     this.baseUrl = String(baseUrl || DEFAULT_FIREBASE_URL).replace(/\/+$/, '');
     this.es = null;
@@ -1699,6 +1699,7 @@ export class FirebaseBridge {
 
 exports.firebaseLuongToState = firebaseLuongToState;
 exports.stateLuongToFirebase = stateLuongToFirebase;
+exports.FirebaseBridge = FirebaseBridge;
 exports.DEFAULT_FIREBASE_URL = DEFAULT_FIREBASE_URL;
 };
 

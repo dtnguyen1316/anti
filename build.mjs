@@ -49,6 +49,11 @@ function transformModule(id, src) {
     return `${asyncKw}function ${name}(`;
   });
 
+  code = code.replace(/^export\s+class\s+(\w+)\b/gm, (_, name) => {
+    exportedNames.push(name);
+    return `class ${name}`;
+  });
+
   code = code.replace(/^export\s+(const|let)\s+(\w+)\s*=/gm, (_, decl, name) => {
     exportedNames.push(name);
     return `${decl} ${name} =`;
