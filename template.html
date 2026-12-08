@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0f2b27">
+  <title>Kho &amp; Bán Hàng Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+  <script>
+    try {
+      if (localStorage.getItem('kbh_theme') === 'dark') document.documentElement.classList.add('dark');
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+  <aside id="sidebar" class="sidebar" aria-label="Menu điều hướng">
+    <div class="sidebar-brand">
+      <div class="brand-mark">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+      </div>
+      <span class="truncate">Kho &amp; Bán Hàng Pro</span>
+      <button type="button" id="sidebar-close" class="mobile-menu-btn btn btn-icon-sm btn-ghost" style="margin-left:auto;background:transparent;border:0;color:#fff" aria-label="Đóng menu">✕</button>
+    </div>
+
+    <nav id="sidebar-nav" class="sidebar-nav"></nav>
+
+    <div class="sidebar-foot">
+      <span>Phiên bản v4.0</span>
+      <span class="flex-row" style="gap:6px">
+        <span class="status-dot ok"></span>
+        <span>Lưu tự động</span>
+      </span>
+    </div>
+  </aside>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button type="button" id="mobile-menu-btn" class="mobile-menu-btn btn btn-icon btn-ghost" aria-label="Mở menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+        </button>
+        <div class="min-w-0">
+          <h1 id="topbar-title" class="topbar-title truncate">Tổng quan</h1>
+          <span id="topbar-sub" class="topbar-sub"></span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" id="cmd-search-btn" class="search-trigger" title="Tìm kiếm nhanh (Ctrl+K hoặc /)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span>Tìm nhanh...</span>
+          <kbd class="kbd">/</kbd>
+        </button>
+        <button type="button" id="theme-toggle" class="btn btn-icon btn-ghost" title="Chuyển sáng / tối" aria-label="Đổi giao diện"></button>
+        <button type="button" id="quick-backup-btn" class="btn btn-icon btn-ghost" title="Cài đặt &amp; Sao lưu" aria-label="Sao lưu">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
+        </button>
+        <button type="button" id="quick-sale-btn" class="btn btn-primary">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+          <span>Tạo đơn mới</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="main-scroll" class="main-scroll">
+      <div id="view-host"></div>
+    </main>
+  </div>
+
+  <nav id="bottom-nav" class="bottom-nav" aria-label="Điều hướng nhanh">
+    <button type="button" data-bnav="dashboard">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+      <span>Tổng quan</span>
+    </button>
+    <button type="button" data-bnav="products">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+      <span>Sản phẩm</span>
+    </button>
+    <button type="button" data-bnav="export">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+      <span>Bán hàng</span>
+    </button>
+    <button type="button" data-bnav="import">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+      <span>Nhập kho</span>
+    </button>
+    <button type="button" id="bnav-more">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+      <span>Thêm</span>
+    </button>
+  </nav>
+
+  <div id="modal-host"></div>
+  <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
