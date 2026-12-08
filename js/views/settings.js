@@ -45,9 +45,18 @@ export function renderSettings(container) {
         </div>
 
         <div class="card card-pad stack">
+          <h3 class="card-title">${icons.db()} Kết nối Firebase Realtime Database</h3>
+          <div class="card card-pad" style="background:var(--surface-2);font-size:12.5px">
+            <div>Máy chủ: <code style="word-break:break-all">${esc(store.firebase.baseUrl)}</code></div>
+            <div style="margin-top:4px">Trạng thái: <b>${esc(store.fbDetail || store.fbStatus)}</b></div>
+          </div>
+          <button type="button" class="btn btn-soft" id="set-resync-fb">${icons.rotateCcw()} Tải lại dữ liệu từ Firebase</button>
+        </div>
+
+        <div class="card card-pad stack">
           <h3 class="card-title">${icons.rotateCcw()} Dữ liệu mẫu</h3>
-          <p class="muted" style="font-size:12.5px">Khôi phục lại toàn bộ dữ liệu mẫu ban đầu nếu bạn muốn thử nghiệm lại từ đầu.</p>
-          <button type="button" class="btn btn-danger" id="set-reset-demo">Khôi phục dữ liệu mẫu mặc định</button>
+          <p class="muted" style="font-size:12.5px">Chỉ đặt lại bộ nhớ tạm trên máy (nếu mất mạng), không xóa dữ liệu đang lưu trên Firebase trừ khi bạn xác nhận lưu.</p>
+          <button type="button" class="btn btn-danger" id="set-reset-demo">Khôi phục dữ liệu mẫu cục bộ</button>
         </div>
       </div>
     </div>
@@ -115,6 +124,15 @@ export function renderSettings(container) {
       showToast('Không đọc được file JSON.', 'error');
     }
   };
+
+  const resyncBtn = container.querySelector('#set-resync-fb');
+  if (resyncBtn) {
+    resyncBtn.onclick = async () => {
+      const res = await store.initCloudSync();
+      renderSettings(container);
+      showToast(res.ok ? 'Đã đồng bộ dữ liệu mới nhất từ Firebase!' : 'Không kết nối được Firebase.', res.ok ? 'success' : 'error');
+    };
+  }
 
   container.querySelector('#set-reset-demo').onclick = () => {
     confirmDialog({

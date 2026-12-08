@@ -286,6 +286,23 @@ export function switchTab(tabId) {
   if (scroll) scroll.scrollTop = 0;
 }
 
+function updateCloudIndicator() {
+  const dot = document.getElementById('fb-status-dot');
+  const txt = document.getElementById('fb-status-text');
+  if (!dot || !txt) return;
+  const st = store.fbStatus;
+  dot.className = 'status-dot ' + (st === 'ok' ? 'ok' : st === 'connecting' ? 'local' : 'err');
+  txt.textContent =
+    st === 'ok'
+      ? 'Firebase đã đồng bộ'
+      : st === 'connecting'
+      ? 'Đang đồng bộ...'
+      : st === 'offline'
+      ? 'Ngoại tuyến'
+      : 'Lỗi đồng bộ';
+  txt.title = store.fbDetail || '';
+}
+
 function initShell() {
   // Theme init
   let isDark = false;
@@ -321,11 +338,34 @@ function initShell() {
     }
   });
 
-  store.subscribe(() => {
+  let pendingRemoteRender = false;
+  const isTyping = () => {
+    const a = document.activeElement;
+    return a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA' || a.tagName === 'SELECT');
+  };
+  document.addEventListener('focusout', () => {
+    if (pendingRemoteRender) {
+      setTimeout(() => {
+        if (!isTyping() && pendingRemoteRender) {
+          pendingRemoteRender = false;
+          renderActiveView();
+        }
+      }, 150);
+    }
+  });
+
+  store.subscribe((_, reason) => {
     renderSidebar();
+    updateCloudIndicator();
+    if (reason === 'remote' || reason === 'cloud-ready') {
+      if (isTyping()) pendingRemoteRender = true;
+      else renderActiveView();
+    }
   });
 
   switchTab('dashboard');
+  updateCloudIndicator();
+  store.initCloudSync();
 }
 
 initShell();

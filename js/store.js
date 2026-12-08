@@ -1,4 +1,5 @@
 import { createSeedData, FABRIC_TYPES } from './seed.js';
+import { FirebaseBridge, DEFAULT_FIREBASE_URL } from './firebase.js';
 import { clone, stableStringify, num, uid, todayISO } from './utils.js';
 
 const STORAGE_KEY = 'kbh_pro_state_v1';
@@ -136,6 +137,48 @@ class AppStore {
     this.heldCarts = loadHeldCarts();
     this.baseline = snapshotAudit(this.state);
     this.listeners = new Set();
+    this.cloudReady = false;
+    this.fbStatus = 'connecting';
+    this.fbDetail = 'Đang kết nối Firebase...';
+    this.firebase = new FirebaseBridge(DEFAULT_FIREBASE_URL);
+    this.firebase.onStatus = (st, detail) => {
+      this.fbStatus = st;
+      this.fbDetail = detail || '';
+      this.emit('status');
+    };
+    this.firebase.onRemoteData = (raw) => {
+      this.applyRemoteData(raw);
+    };
+  }
+
+  applyRemoteData(raw) {
+    const parsed = this.firebase.parseKhoHang(raw, this.state.settings);
+    this.state = {
+      ...this.state,
+      ...parsed
+    };
+    ensureFixedFabrics(this.state);
+    this.firebase.snapshotBase(this.state);
+    this.baseline = snapshotAudit(this.state);
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(this.state));
+    } catch {}
+    this.emit('remote');
+  }
+
+  async initCloudSync() {
+    try {
+      const raw = await this.firebase.fetchKhoHang();
+      this.applyRemoteData(raw);
+      this.cloudReady = true;
+      this.firebase.startRealtime();
+      this.emit('cloud-ready');
+      return { ok: true };
+    } catch (err) {
+      console.warn('Firebase init fallback to local cache:', err);
+      this.firebase.setStatus('offline', 'Không kết nối được Firebase (dùng bản lưu tạm)');
+      return { ok: false, error: err.message };
+    }
   }
 
   subscribe(fn) {
@@ -153,7 +196,7 @@ class AppStore {
     }
   }
 
-  persist({ recordAudit = true, reason = 'update' } = {}) {
+  persist({ recordAudit = true, reason = 'update', syncRemote = true } = {}) {
     if (recordAudit) {
       const after = snapshotAudit(this.state);
       const changes = diffAudit(this.baseline, after);
@@ -182,6 +225,11 @@ class AppStore {
       console.error('Failed to save to localStorage', err);
     }
     this.emit(reason);
+
+    if (syncRemote && this.cloudReady) {
+      return this.firebase.saveState(this.state);
+    }
+    return Promise.resolve({ ok: true, localOnly: true });
   }
 
   undoLog(logId) {

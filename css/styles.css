@@ -224,6 +224,7 @@ h1, h2, h3, h4, p { margin: 0; }
 .status-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
 .status-dot.ok { background: #34d399; box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.22); }
 .status-dot.local { background: #fbbf24; box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.2); }
+.status-dot.err { background: #f87171; box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.22); }
 
 /* Header */
 .topbar {

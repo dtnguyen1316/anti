@@ -27,6 +27,7 @@ export function getUnpaidOrders() {
       !o.paid &&
       !o.upHidden &&
       !o.adjust &&
+      !o.imported &&
       !String(o.id || '').startsWith('ADJQ-') &&
       num(o.total) > 0
   );
